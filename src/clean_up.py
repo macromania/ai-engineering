@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Clean-up script for Azure AI multi-agent system.
+Clean-up script for Azure AI AI Engineering system.
 
 This script deletes all agents and threads from the Azure AI Projects client
 to clean up resources and prevent accumulation of test/development artifacts.
@@ -43,7 +43,7 @@ def display_banner():
     """Display the cleanup script banner."""
     settings = get_settings()
     logger.info("=" * 70)
-    logger.info("🧹 Azure AI Multi-Agent System Cleanup")
+    logger.info("🧹 Azure AI AI Engineering System Cleanup")
     logger.info("=" * 70)
     logger.info("This script will delete ALL agents and threads from your")
     logger.info("Azure AI Projects workspace. This action cannot be undone.")

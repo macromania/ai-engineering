@@ -1,6 +1,6 @@
-# Multi Agent Try 1
+# AI Engineering
 
-This repository contains code for experimenting with multi-agent systems using AI agents. The project is structured to facilitate the development and testing of various agent interactions and behaviors.
+This repository contains setup for experimenting with AI. The project is structured to facilitate the development and testing of various AI Engineering concepts.
 
 ## 🚀 Quick Start
 

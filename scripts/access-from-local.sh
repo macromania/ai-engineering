@@ -93,7 +93,7 @@ display_summary() {
     echo "  • Use Azure DefaultAzureCredential in your local development"
     echo "  • Access Azure AI Foundry services without API keys"
     echo "  • Create and manage AI agents through the Azure AI SDK"
-    echo "  • Run your multi-agent application locally with proper authentication"
+    echo "  • Run your AI Engineering application locally with proper authentication"
     echo
     print_warning "Note: RBAC permissions may take a few minutes to propagate."
     print_warning "If you encounter authentication issues immediately after running this script,"

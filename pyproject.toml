@@ -3,9 +3,9 @@ requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
-name = "multi-agent-try-1"
+name = "ai-engineering"
 version = "0.1.0"
-description = "A multi-agent system project"
+description = "An AI Engineering system project"
 authors = ["Your Name <your.email@example.com>"]
 readme = "README.md"
 package-mode = false

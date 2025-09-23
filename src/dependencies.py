@@ -1,5 +1,5 @@
 """
-Dependencies and utilities for the multi-agent website testing system.
+Dependencies and utilities for the AI Engineering website testing system.
 
 This module provides:
 - Azure AI Project client initialization and management
@@ -9,10 +9,8 @@ This module provides:
 """
 
 import logging
-from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
 
 from azure.ai.agents.models import AgentThread
 from azure.ai.projects import AIProjectClient
@@ -24,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 
 class DependencyManager:
-    """Manages Azure AI Project client and file I/O operations for the multi-agent system."""
+    """Manages Azure AI Project client and file I/O operations for the AI Engineering system."""
 
     _instance: "DependencyManager | None" = None
     _initialized: bool = False

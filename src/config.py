@@ -1,5 +1,5 @@
 """
-Configuration settings for the multi-agent Azure AI project.
+Configuration settings for the AI Engineering Azure AI project.
 
 This module uses Pydantic Settings V2 to load and validate environment variables
 from the .env file with type safety and validation.
