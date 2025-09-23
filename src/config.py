@@ -6,7 +6,6 @@ from the .env file with type safety and validation.
 """
 
 from functools import lru_cache
-from typing import Any
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -52,48 +51,3 @@ def get_settings() -> Settings:
         Settings: The configured settings singleton instance
     """
     return Settings()
-
-
-# Convenience functions for common configuration access
-def get_ai_foundry_config() -> dict[str, Any]:
-    """
-    Get AI Foundry configuration as a dictionary.
-
-    Returns:
-        dict[str, Any]: AI Foundry configuration parameters
-    """
-    settings: Settings = get_settings()
-    return {
-        "endpoint": str(settings.ai_foundry_endpoint) if settings.ai_foundry_endpoint else None,
-        "api_key": settings.ai_foundry_primary_key,
-        "project_name": settings.ai_foundry_project_name,
-        "project_id": settings.ai_foundry_project_id,
-    }
-
-
-def get_gpt_deployment_config() -> dict[str, str | None]:
-    """
-    Get GPT-4o deployment configuration as a dictionary.
-
-    Returns:
-        dict[str, str | None]: GPT-4o deployment configuration parameters
-    """
-    settings = get_settings()
-    return {
-        "deployment_name": settings.gpt_4o_deployment_name,
-        "deployment_id": settings.gpt_4o_deployment_id,
-    }
-
-
-def get_azure_config() -> dict[str, str | None]:
-    """
-    Get Azure resource configuration as a dictionary.
-
-    Returns:
-        dict[str, str | None]: Azure resource configuration parameters
-    """
-    settings = get_settings()
-    return {
-        "resource_group_name": settings.azure_resource_group_name,
-        "location": settings.azure_location,
-    }
