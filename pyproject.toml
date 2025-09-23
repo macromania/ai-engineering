@@ -1,0 +1,83 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "multi-agent-try-1"
+version = "0.1.0"
+description = "A multi-agent system project"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.12"
+azure-ai-projects = "^1.0.0"
+azure-ai-agents = ">=1.2.0b2"
+azure-identity = "^1.25.0"
+pydantic-settings = "^2.10.1"
+opentelemetry-sdk = "^1.37.0"
+azure-core-tracing-opentelemetry = "^1.0.0b12"
+opentelemetry-api = "^1.37.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.11.6"
+isort = "^6.0.1"
+ipykernel = "^6.29.5"
+python-dotenv = "^1.1.0"
+pytest = "^8.4.0"
+pytest-asyncio = "^1.0.0"
+pytest-cov = "^6.1.1"
+
+
+[tool.ruff]
+line-length = 240
+target-version = "py312"
+show-fixes = true
+src = ["src/backend"]
+
+[tool.ruff.lint]
+select = [
+    "B0",     # bugbear
+    "E",      # default
+    "F",      # default
+    "UP",     # pyupgrade
+    "RUF100", # valid noqa annnotations
+    "C90",    # mccabe complexity
+    "N",      # pep8-naming
+    "W",      # pycodestyle warnings
+    "S",      # bandit security
+    "T20",    # flake8-print
+    "PIE",    # flake8-pie
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"] # Allow asserts in tests
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/tests/*", "*/venv/*", "*/.venv/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+]
+
+[tool.isort]
+profile = "black"
+line_length = 240
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
