@@ -8,7 +8,7 @@ from the .env file with type safety and validation.
 from functools import lru_cache
 from typing import Any
 
-from pydantic import Field, HttpUrl
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -28,7 +28,7 @@ class Settings(BaseSettings):
 
     # AI Foundry Resource Configuration
     ai_foundry_name: str | None = Field(default=None, description="Name of the AI Foundry resource")
-    ai_foundry_endpoint: HttpUrl | None = Field(default=None, description="HTTPS endpoint URL for AI Foundry service")
+    ai_foundry_endpoint: str | None = Field(default=None, description="HTTPS endpoint URL for AI Foundry service")
     ai_foundry_primary_key: str | None = Field(default=None, description="Primary access key for AI Foundry (optional for development)")
 
     # AI Foundry Project Configuration
