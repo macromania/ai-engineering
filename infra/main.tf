@@ -1,7 +1,7 @@
 ## Create a random string ## 
 resource "random_string" "unique" {
-  length      = 4
-  min_numeric = 4
+  length      = 5
+  min_numeric = 5
   numeric     = true
   special     = false
   lower       = true
@@ -10,7 +10,7 @@ resource "random_string" "unique" {
 
 ## Create a resource group for the resources to be stored in ##
 resource "azurerm_resource_group" "rg" {
-  name     = "rg-aifoundry${random_string.unique.result}"
+  name     = "rg-ai-eng-${random_string.unique.result}"
   location = var.location
 }
 
@@ -19,7 +19,7 @@ resource "azurerm_resource_group" "rg" {
 ## Create the AI Foundry resource ##
 resource "azapi_resource" "ai_foundry" {
   type                      = "Microsoft.CognitiveServices/accounts@2025-06-01"
-  name                      = "aifoundry${random_string.unique.result}"
+  name                      = "ai-eng-${random_string.unique.result}"
   parent_id                 = azurerm_resource_group.rg.id
   location                  = var.location
   schema_validation_enabled = false
@@ -41,7 +41,7 @@ resource "azapi_resource" "ai_foundry" {
       allowProjectManagement = true
 
       # Set custom subdomain name for DNS names created for this Foundry resource
-      customSubDomainName = "aifoundry${random_string.unique.result}"
+      customSubDomainName = "ai-eng-${random_string.unique.result}"
     }
   }
 
@@ -68,14 +68,14 @@ resource "azurerm_cognitive_deployment" "aifoundry_deployment_gpt_4_1" {
   model {
     format  = "OpenAI"
     name    = "gpt-4.1"
-    version = "2024-11-20"
+    version = "2025-04-14"
   }
 }
 
 ## Create AI Foundry project ##
 resource "azapi_resource" "ai_foundry_project" {
   type                      = "Microsoft.CognitiveServices/accounts/projects@2025-06-01"
-  name                      = "project${random_string.unique.result}"
+  name                      = "ai-eng-project-${random_string.unique.result}"
   parent_id                 = azapi_resource.ai_foundry.id
   location                  = var.location
   schema_validation_enabled = false

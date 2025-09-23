@@ -32,7 +32,7 @@ output "ai_foundry_project_id" {
 }
 
 # GPT-4.1 deployment outputs
-output "gpt_4_1deployment_name" {
+output "gpt_4_1_deployment_name" {
   description = "The name of the GPT-4.1 deployment"
   value       = azurerm_cognitive_deployment.aifoundry_deployment_gpt_4_1.name
 }
