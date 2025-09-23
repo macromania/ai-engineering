@@ -15,4 +15,6 @@ if [ ! -f "src/main.py" ]; then
   exit 1
 fi
 
+export PYTHONPATH=/workspaces/ai-engineering
+
 poetry run python src/main.py
